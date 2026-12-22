@@ -18,6 +18,9 @@ FROM node:20-alpine AS builder
 
 WORKDIR /usr/src/app
 
+# The production runtime variable must not make the build omit Nest's dev tools.
+ENV NODE_ENV=development
+
 COPY package*.json ./
 
 RUN npm ci
